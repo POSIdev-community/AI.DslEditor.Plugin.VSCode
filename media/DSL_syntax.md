@@ -48,7 +48,7 @@ def `java.util.Map<java.lang.String, ?>` values():
 
 **Function body**
 
-The function body can contain one or more `Detect` and `DetectReachability` statements and an optional `return` statement.
+The function body can contain one or more `Detect`, `Weakness`, `Secret`, and `DetectReachability` statements and an optional `return` statement.
 
 A `Detect` operator is used to specify a vulnerable parameter and describe a potential vulnerability:
 
@@ -67,6 +67,16 @@ def target():
   DetectReachability
 ```
 
+`Weakness(WeaknessType)` reports a weakness for the modeled function. Its single argument must belong to the weakness catalog.
+`Secret(parameter, SecretType)` reports a secret associated with a parameter of the current function; the second argument must belong to the secret catalog.
+
+```jsa.dsl
+namespace example:
+    def authenticate(password):
+        Weakness(TrustBoundaryViolation)
+        Secret(password, HardcodedPassword)
+```
+
 The `return` statement returns the function result:
 * one parameter: `return foo`;
 * a filtered parameter: `return foo.filter(SqlCommon)`;
@@ -74,7 +84,7 @@ The `return` statement returns the function result:
 * a filter chain: `return foo.filter(SqlCommon).filter(CrossSiteScripting)`;
 * a parameter marked as potentially malicious (`Taint`): `return Taint`.
 
-`filter` accepts regular vulnerability types, PVO grammars, weakness types, and secret types known to the bundled JSA catalog. Separate `DetectWeakness` and `DetectSecret` statements are not part of the supported DSL runtime contract.
+`filter` accepts regular vulnerability types, PVO grammars, weakness types, and secret types known to the bundled JSA catalog.
 
 ## Rule examples
 
@@ -129,7 +139,7 @@ namespace java.smoke:
 
 Each vulnerability detected by a JSA analyzer has a recommended grammatical context: the environment or conditions in which the vulnerability can occur. The tables below reproduce the mappings published for the supported analyzers.
 
-The language server validates whether an identifier is available in a particular DSL construct separately. In particular, weakness and secret types can be used as `filter` arguments, but are not accepted as the `vulnType` argument of `Detect` until the DSL runtime provides dedicated operations for them.
+The language server validates whether an identifier is available in a particular DSL construct separately. Weakness and secret types can be used in their corresponding `Weakness` and `Secret` statements and as `filter` arguments. They are not accepted as the `vulnType` argument of `Detect`.
 
 ### .NET
 

@@ -5,6 +5,18 @@ All notable changes to the "JSA DSL" extension will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.3.0] - Unreleased
+
+### Added
+
+- Support for `Weakness(WeaknessType)` and `Secret(parameter, SecretType)`: context-aware completion, snippets, syntax diagnostics, highlighting, and hover documentation.
+- Validation of weakness and secret types against separate catalogs, and parameter navigation for the first argument of `Secret`.
+- Recovery for incomplete statements while typing, with diagnostics for missing arguments, separators, and parentheses.
+
+### Changed
+
+- Weakness and secret types remain available in `filter`; `Detect` continues to accept regular vulnerability types only.
+
 ## [1.2.0] - 2026-10-06
 
 ### Added

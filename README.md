@@ -6,17 +6,17 @@
 
 ## Overview
 
-JSA DSL is a VSCode plugin that helps to create custom [DSL rules](https://github.com/POSIdev-community/AI.DslEditor.Plugin.VSCode/blob/main/media/DSL_syntax.md). It provides advanced highlighting of JSA DSL syntax, smart autocomplete, and comprehensive code diagnostics. The plugin also supports quick bug fixes, code navigation, and automatic formatting when editing `.jsa.dsl` files.
+JSA DSL is a Visual Studio Code extension for creating custom [DSL rules](https://github.com/POSIdev-community/AI.DslEditor.Plugin.VSCode/blob/main/media/DSL_syntax.md). It provides syntax highlighting, autocompletion, code diagnostics, quick fixes, navigation, and formatting for `.jsa.dsl` files.
 
 ## Key features
 
 **Syntax highlighting**
 
-Support of colored highlighting for all JSA DSL constructs.
+Highlights JSA DSL keywords, types, and function parameters.
 
 **Smart autocomplete**
 
-Real-time autocompletion of language constructs that considers the context and syntax rules, including PVO grammars, vulnerability types, and filter-specific weakness and secret types.
+Real-time autocompletion of language constructs that considers the context and syntax rules, including PVO grammars, vulnerability types, and weakness and secret types for `Weakness`, `Secret`, and `filter`.
 
 **Advanced code diagnostics**
 
@@ -24,7 +24,7 @@ The plugin provides a comprehensive three-level check that includes:
 * Syntax analysis:
    * Detection of errors in the code structure (unmatched brackets, missing semicolons, unfinished blocks)
    * Name validation for namespaces, classes, and functions
-   * Validation of arguments of the `Detect` and `filter` functions, including multiple and chained filters
+   * Validation of arguments of `Detect`, `Weakness`, `Secret`, and `filter`, including multiple and chained filters
 * Semantic check:
    * Detection of duplicate declarations of classes and functions
    * Checking for unknown PVO Grammar IDs and vulnerability types
@@ -39,7 +39,7 @@ The plugin provides a comprehensive three-level check that includes:
 **Context tooltips**
 
 Hovering over a code element shows information about the syntax and semantics, including current .NET and Ruby PVO
-grammars and filter-specific weakness and secret types.
+grammars and weakness and secret types for `Weakness`, `Secret`, and `filter`.
 
 **Quick Fixes**
 
@@ -57,13 +57,13 @@ Automatic stylistic unification of code as you enter it (active by default for `
 
 ## Installation and use
 
-The extension is published in two variants. A platform-specific self-contained VSIX includes the language server and installs it without a network request. The regular platform-independent VSIX downloads the server automatically when it is first started. In both cases, server files are saved to the following locations:
+The extension is published in two variants. Standalone VSIX packages for Windows, Linux, and macOS include the language server. The universal VSIX downloads the server automatically when it is first started. In both cases, server files are saved to the following locations:
 * In Windows: `%LOCALAPPDATA%\jsa-dsl\language-server\{server-version}`
 * In Linux and macOS: `~/.config/jsa-dsl/language-server/{server-version}`
 
 ![Automatic download of the language server](https://github.com/POSIdev-community/AI.DslEditor.Plugin.VSCode/raw/main/media/download_lsp.gif)
 
-To use the plugin, just open the `.jsa.dsl` file.
+To use the plugin, open a `.jsa.dsl` file.
 
 ## Installing the language server manually
 
@@ -73,23 +73,23 @@ To install the language server manually:
 
 1. Download the language server archive using one of the links:
 
-   * For Windows: [download](https://update.ptsecurity.ru/api/v6/products/JSA.DSL.LSP-Server.Windows/0.1.0.67/download/jsa.dsl.lsp.server-0.1.0.67.zip)
+   * For Windows: [download](https://update.ptsecurity.ru/api/v6/products/JSA.DSL.LSP-Server.Windows/1.3.0.73/download/jsa.dsl.lsp.server-1.3.0.73.zip)
 
-   * For Linux: [download](https://update.ptsecurity.ru/api/v6/products/JSA.DSL.LSP-Server.Linux/0.1.0.67/download/jsa.dsl.lsp.server-0.1.0.67.tar.gz)
+   * For Linux: [download](https://update.ptsecurity.ru/api/v6/products/JSA.DSL.LSP-Server.Linux/1.3.0.73/download/jsa.dsl.lsp.server-1.3.0.73.tar.gz)
 
-   * For macOS (Intel): [download](https://update.ptsecurity.ru/api/v6/products/JSA.DSL.LSP-Server.MacOS/0.1.0.67/download/jsa.dsl.lsp.server-0.1.0.67.tar.gz)
+   * For macOS (Intel): [download](https://update.ptsecurity.ru/api/v6/products/JSA.DSL.LSP-Server.MacOS/1.3.0.73/download/jsa.dsl.lsp.server-1.3.0.73.tar.gz)
 
-   * For macOS (ARM): [download](https://update.ptsecurity.ru/api/v6/products/JSA.DSL.LSP-Server.MacOS_arm64/0.1.0.67/download/jsa.dsl.lsp.server-0.1.0.67.tar.gz)
+   * For macOS (ARM): [download](https://update.ptsecurity.ru/api/v6/products/JSA.DSL.LSP-Server.MacOS_arm64/1.3.0.73/download/jsa.dsl.lsp.server-1.3.0.73.tar.gz)
 
    > **Note.** You can use **self-contained versions** of the extension for major platforms (Windows, Linux, macOS). These versions already include the language server and do not require additional downloads.
 
 2. Unpack the archive to one of the following locations:
 
-   * In Windows: `%LOCALAPPDATA%\jsa-dsl\language-server\0.1.0.67\`
+   * In Windows: `%LOCALAPPDATA%\jsa-dsl\language-server\1.3.0.73\`
 
-   * In Linux: `~/.config/jsa-dsl/language-server/0.1.0.67/`
+   * In Linux: `~/.config/jsa-dsl/language-server/1.3.0.73/`
 
-   * In macOS: `~/.config/jsa-dsl/language-server/0.1.0.67/`
+   * In macOS: `~/.config/jsa-dsl/language-server/1.3.0.73/`
 
    > **Note.** You can also extract the server to any other directory and specify the path in the plugin settings using the `jsa.dsl.languageServer.customPath` parameter (see the [Plugin settings](#plugin-settings) section).
 
@@ -116,7 +116,7 @@ After restart, the plugin should detect the installed language server and start 
 ## Supported file extensions
 
 The plugin is automatically associated with files with the following extensions:
-* `.dsl`, the generic extension for DSL files (** enabled by default**)
+* `.dsl`, the generic extension for DSL files (**enabled by default**)
 * `.jsa.dsl`, the main recommended extension for JSA DSL scripts
 
 This allows you to work with JSA DSL scripts regardless of the file extension used.
@@ -144,14 +144,14 @@ You can go to the plugin settings by selecting **File** → **Preferences** → 
 The plugin configuration page contains the following settings:
 * `jsa.dsl.languageServer.customPath`, a custom path to the language server. By default, there's no custom path and the standard path is used (see the [Installation and use](#installation-and-use) section).
 
-* `jsa.dsl.associateAllDslFiles` enables the processing of all `.dsl` files along with `.jsa.dsl` files. The default value is`true`. If changed, plugin restart is required.
+* `jsa.dsl.associateAllDslFiles` enables the processing of all `.dsl` files along with `.jsa.dsl` files. The default value is `true`. If changed, plugin restart is required.
    >***Note.** If you encounter conflicts with other plugins that process `.dsl` files, disable this option.*
 
-* `jsa.dsl.diagnostics.enableUnusedParameter` enables warnings for unused function parameters. The default value is `false`.
+* `jsa.dsl.diagnostics.enableUnusedParameterWarning` enables warnings for unused function parameters. The default value is `false`.
 
-* `jsa.dsl.diagnostics.enableUnnecessaryPassWarning` enables warnings for unnecessary `pass` statements. The default value is`true`.
+* `jsa.dsl.diagnostics.enableUnnecessaryPassWarning` enables warnings for unnecessary `pass` statements. The default value is `true`.
 
-* `jsa.dsl.diagnostics.enableTypeCheckWarning` enables warnings for return type mismatches. The default value is`true`.
+* `jsa.dsl.diagnostics.enableTypeCheckWarning` enables warnings for return type mismatches. The default value is `true`.
 
 ## Plugin commands
 
